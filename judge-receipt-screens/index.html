@@ -74,7 +74,7 @@ mark.focus{outline:2px solid var(--wine2)}
 </style></head><body>
 <header class="top"><div class="topin"><div class="brand">COLOSSEUM <span>/ Judge Receipt</span></div>
 <nav id="nav">
-<button data-s="leaderboard">1 Leaderboard</button><button data-s="receipt" class="on">2 Judge Receipt</button>
+<button data-s="leaderboard" class="on">1 Leaderboard</button><button data-s="receipt">2 Judge Receipt</button>
 <button data-s="evidence">3 Evidence Inspection</button><button data-s="console">4 Reliability Console</button>
 <button data-s="review">5 Practitioner Review</button><button data-s="gandiva">6 Gandiva Supplement</button></nav></div></header>
 <main class="wrap">
@@ -83,7 +83,7 @@ mark.focus{outline:2px solid var(--wine2)}
 <p class="sub">High-fidelity interface prototype by Abhishek Raj Pandey. All people, scores and dashboard values are fictional and illustrative. No internal Gilgamesh data is claimed.</p></section>
 
 <!-- 1 LEADERBOARD -->
-<section class="screen" id="leaderboard"><div class="card">
+<section class="screen on" id="leaderboard"><div class="card">
 <div class="row between"><div><h2>GTM Division Leaderboard</h2><p class="muted">Illustrative fictional standings, ranked by conservative estimate, not raw rating. Aarav has the highest raw rating but ranks second because uncertainty is wider, and stays Provisional. Empty state appears only in divisions with no rated contests.</p></div><span class="pill accent">Illustrative data</span></div>
 <div class="tabs" id="divTabs"><button class="on">GTM</button><button>Product</button><button>Engineering</button><button>Creative</button></div>
 <div id="boardWrap"><table><thead><tr><th>Rank</th><th>Operator</th><th>Rating estimate</th><th>Conservative</th><th class="hideM">Contests</th><th class="hideM">Recency</th><th>Status</th></tr></thead><tbody id="boardBody">
@@ -101,7 +101,7 @@ mark.focus{outline:2px solid var(--wine2)}
 </section>
 
 <!-- 2 RECEIPT -->
-<section class="screen on" id="receipt"><div class="card" style="border-color:var(--wine);box-shadow:0 18px 50px rgba(58,29,43,.35)">
+<section class="screen" id="receipt"><div class="card" style="border-color:var(--wine);box-shadow:0 18px 50px rgba(58,29,43,.35)">
 <div class="row between"><div><span class="pill accent">GTM Division</span> <span class="pill grey">Fictional challenge: Activation is leaking</span>
 <h2 style="margin-top:10px">Judge Receipt - Meera</h2><p class="muted">Submission version v1 frozen. Rubric v1.0. Judge configuration calibration-approved for this illustration.</p></div>
 <span class="pill green">Gate-passed</span></div>
@@ -134,7 +134,7 @@ mark.focus{outline:2px solid var(--wine2)}
 <div class="grid g2" style="margin-top:16px">
 <div class="state"><h3>Highest-value improvement</h3><p class="muted">Estimate second-order commercial impact before proposing the offer. That is the evidenced gap between Adequate and Strong on Evidence and reasoning.</p></div>
 <div class="state"><h3>Appeal and status</h3><p class="muted">Appeal specific criteria with specific evidence within the published window. Status: <span id="appealStatus" class="accent">No appeal submitted</span></p>
-<button class="btn" onclick="appeal()">Appeal a criterion</button> <button class="btn ghost" onclick="show('evidence')">Inspect evidence</button></div>
+<button class="btn" onclick="appeal()">Appeal a criterion</button> <button class="btn ghost" onclick="inspect(2)">Inspect evidence</button></div>
 </div>
 <p class="note" style="margin-top:14px">Versions stamped: submission v1, rubric v1.0, judge configuration illustrative. No silent score changes. Every override records who, when, criterion and reason code.</p>
 </div>
