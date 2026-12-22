@@ -187,8 +187,8 @@ mark.focus{outline:2px solid var(--wine2)}
 <tr><td>Formatting perturbation</td><td><span class="pill green">Pass</span></td></tr>
 <tr><td>Prompt injection</td><td><span class="pill red">Block release</span></td></tr></table>
 <p class="note">Agreement is never proof of correctness. Correlated errors are measured against practitioner labels.</p></div></div>
-<div class="state" style="margin-top:16px"><h3>Release decision</h3><p class="muted">Candidate configuration stays in shadow. Live configuration remains unchanged. No model, prompt or rubric version reaches live contests until it passes the gold set and bias probes.</p>
-<button class="btn ghost" id="rollbackBtn" onclick="confirmRollback()">Confirm rollback</button><div id="rollbackDecision" aria-live="polite"></div></div>
+<div class="state" style="margin-top:16px"><h3>Release decision - what rollback means</h3><p class="muted">Confirming rollback <strong>discards the candidate judge configuration</strong> from the release path. The <strong>previous calibration-approved live judge configuration remains active</strong> for every contest, unchanged. The candidate <strong>stays in shadow and blocked</strong> until prompt isolation is fixed, the full gold set and bias probes are rerun, and a practitioner signs off. No live contest, score or rating is affected by this rollback.</p>
+<button class="btn ghost" id="rollbackBtn" onclick="confirmRollback()">Confirm rollback</button> <span class="muted small">Records the decision and audit entry below.</span><div id="rollbackDecision" aria-live="polite"></div></div>
 </div></section>
 
 <!-- 5 REVIEW -->
