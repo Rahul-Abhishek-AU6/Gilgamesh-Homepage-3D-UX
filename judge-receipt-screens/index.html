@@ -49,6 +49,28 @@ select,input{background:#141311;color:var(--ivory);border:1px solid var(--line);
 .small{font-size:13px}.muted{color:var(--muted)} .accent{color:var(--wine2)} .green{color:#b7ddab}.amber{color:#f2cd9a}.red{color:#f0b3a6}
 h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--wine));margin-top:8px}.btn.ghost:hover{border-color:var(--wine);color:var(--wine2)}footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:13px}
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.g2,.g3,.g4{grid-template-columns:1fr}.rubric summary{grid-template-columns:1fr auto}.hideM{display:none}table{font-size:13px}th,td{padding:8px 6px}}
+
+/* Refinement pass */
+.heroMetrics{display:grid;grid-template-columns:1.15fr 1.6fr;gap:16px;margin:18px 0 12px}
+.perfCard{border:1px solid var(--wine);background:linear-gradient(160deg,var(--wine-deep),#171512 72%);border-radius:16px;padding:20px}
+.perfCard small,.ratingCard small{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:11px;color:var(--muted)}
+.perfScore{font-size:76px;line-height:1;font-weight:850;margin:10px 0 4px}.perfScore span{font-size:24px;color:var(--muted)}
+.ratingCard{border:1px solid var(--teal);background:linear-gradient(160deg,#12332f,#141a18 75%);border-radius:16px;padding:20px}
+.ratingMain{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:8px 0 2px}.ratingMain strong{font-size:52px;line-height:1}.ratingMain .unc{font-size:26px;color:var(--teal2);font-weight:750}
+.moveStrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;background:rgba(14,107,99,.18);border:1px solid #28554f;border-radius:12px;padding:12px 14px}
+.moveStrip .delta{color:#b7ddab;font-weight:850;font-size:20px}
+.secondaryMetrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 4px}
+.blockedBanner{border:2px solid var(--red);background:linear-gradient(90deg,#3a1d18,#2a1712);border-radius:16px;padding:20px;margin:16px 0}
+.blockedBanner h3{font-size:30px;letter-spacing:.03em;color:#ffb9a8;margin:4px 0 8px}
+.blockedGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.blockedGrid div{background:rgba(0,0,0,.24);border:1px solid #6e3a30;border-radius:12px;padding:14px}
+.btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.35)}
+.auditEntry{border:1px solid #47663f;background:#1d2a1c;border-radius:12px;padding:16px;margin-top:16px}
+.evidenceMeta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.evidenceMeta div{background:#141311;border:1px solid var(--line);border-radius:10px;padding:11px}
+.evidenceMeta small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-size:10px}
+mark.focus{outline:2px solid var(--wine2)}
+@media(max-width:900px){.heroMetrics,.blockedGrid{grid-template-columns:1fr}.secondaryMetrics{grid-template-columns:repeat(2,1fr)}.perfScore{font-size:60px}.ratingMain strong{font-size:44px}.blockedBanner h3{font-size:24px}.evidenceMeta{grid-template-columns:1fr}.splitGrid,.gandivaGrid{grid-template-columns:1fr !important}table{display:block;overflow-x:auto}}
 </style></head><body>
 <header class="top"><div class="topin"><div class="brand">COLOSSEUM <span>/ Judge Receipt</span></div>
 <nav id="nav">
@@ -62,11 +84,19 @@ h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;bor
 
 <!-- 1 LEADERBOARD -->
 <section class="screen" id="leaderboard"><div class="card">
-<div class="row between"><div><h2>GTM Division Leaderboard</h2><p class="muted">Ranked by conservative estimate. Rating, uncertainty and recency are never hidden behind a naked rank.</p></div><span class="pill accent">Illustrative data</span></div>
+<div class="row between"><div><h2>GTM Division Leaderboard</h2><p class="muted">Populated fictional standings, ranked by conservative estimate. Rating, uncertainty, recency and provisional or verified status stay visible. Empty state appears only in divisions with no rated contests.</p></div><span class="pill accent">Illustrative data</span></div>
 <div class="tabs" id="divTabs"><button class="on">GTM</button><button>Product</button><button>Engineering</button><button>Creative</button></div>
-<div id="boardWrap"><table><thead><tr><th>Rank</th><th>Operator</th><th>Rating estimate</th><th>Conservative</th><th class="hideM">Contests</th><th class="hideM">Recency</th><th>Status</th></tr></thead><tbody id="boardBody"></tbody></table>
+<div id="boardWrap"><table><thead><tr><th>Rank</th><th>Operator</th><th>Rating estimate</th><th>Conservative</th><th class="hideM">Contests</th><th class="hideM">Recency</th><th>Status</th></tr></thead><tbody id="boardBody">
+<tr><td><strong>1</strong></td><td><strong>Kabir</strong><br><span class="muted small">Elite history</span></td><td><strong>1,720</strong> <span class="muted">±130</span><div class="range"><i style="left:55%;width:37%"></i><b style="left:73%"></b></div></td><td><strong class="accent">1,590</strong></td><td class="hideM">History retained</td><td class="hideM">95 idle days</td><td><span class="pill amber">Dormant</span></td></tr>
+<tr><td><strong>2</strong></td><td><strong>Meera</strong><br><span class="muted small">Challenger</span></td><td><strong>1,574</strong> <span class="muted">±87</span><div class="range"><i style="left:42%;width:24%"></i><b style="left:54%"></b></div></td><td><strong class="accent">1,487</strong></td><td class="hideM">4 contests</td><td class="hideM">Today</td><td><span class="pill green">Verified</span></td></tr>
+<tr><td><strong>3</strong></td><td><strong>Aarav</strong><br><span class="muted small">Challenger</span></td><td><strong>1,640</strong> <span class="muted">±175</span><div class="range"><i style="left:35%;width:47%"></i><b style="left:58%"></b></div></td><td><strong class="accent">1,465</strong></td><td class="hideM">1 contest</td><td class="hideM">Today</td><td><span class="pill amber">Provisional</span></td></tr>
+<tr><td><strong>4</strong></td><td><strong>Sana</strong><br><span class="muted small">Challenger</span></td><td><strong>1,512</strong> <span class="muted">±64</span><div class="range"><i style="left:44%;width:16%"></i><b style="left:52%"></b></div></td><td><strong class="accent">1,448</strong></td><td class="hideM">9 contests</td><td class="hideM">3 days ago</td><td><span class="pill green">Verified</span></td></tr>
+<tr><td><strong>5</strong></td><td><strong>Rohan</strong><br><span class="muted small">Challenger</span></td><td><strong>1,498</strong> <span class="muted">±92</span><div class="range"><i style="left:38%;width:24%"></i><b style="left:50%"></b></div></td><td><strong class="accent">1,406</strong></td><td class="hideM">5 contests</td><td class="hideM">6 days ago</td><td><span class="pill green">Verified</span></td></tr>
+<tr><td><strong>6</strong></td><td><strong>Ishita</strong><br><span class="muted small">Challenger</span></td><td><strong>1,561</strong> <span class="muted">±188</span><div class="range"><i style="left:32%;width:48%"></i><b style="left:56%"></b></div></td><td><strong class="accent">1,373</strong></td><td class="hideM">1 contest</td><td class="hideM">Yesterday</td><td><span class="pill amber">Provisional</span></td></tr>
+<tr><td><strong>7</strong></td><td><strong>Vikram</strong><br><span class="muted small">Challenger</span></td><td><strong>1,430</strong> <span class="muted">±71</span><div class="range"><i style="left:40%;width:18%"></i><b style="left:49%"></b></div></td><td><strong class="accent">1,359</strong></td><td class="hideM">7 contests</td><td class="hideM">12 days ago</td><td><span class="pill green">Verified</span></td></tr>
+</tbody></table>
 <p class="note">Conservative estimate uses rating minus uncertainty at illustrative k = 1 for this example only. Final k is selected by simulation. Champion threshold is an open founder decision and is not invented here.</p></div>
-<div id="boardEmpty" class="state" style="display:none"><h3>No rated contests in this division yet</h3><p class="muted">Standings appear after the first gate-passed contest. Provisional standing is labelled until boundary decisions are human-approved.</p><button class="btn ghost" onclick="resetBoard()">Back to GTM</button></div>
+<div id="boardEmpty" class="state" style="display:none"><span class="pill amber">Empty state example</span><h3 style="margin-top:10px">No rated contests in this division yet</h3><p class="muted">Standings appear after the first gate-passed contest. Provisional standing is labelled until boundary decisions are human-approved.</p><button class="btn ghost" onclick="resetBoard()">Back to GTM</button></div>
 </div>
 <div class="grid g2" style="margin-top:16px"><div class="state"><span class="pill grey">Loading state</span><div class="skel" style="width:72%"></div><div class="skel"></div><div class="skel" style="width:55%"></div><p class="note">Server-rendered standings remain readable before scripts run.</p></div>
 <div class="state"><span class="pill amber">Dormant, not deleted</span><p class="muted">Inactivity widens uncertainty first. Historical achievement stays visible, separated from live standing.</p></div></div>
@@ -78,15 +108,18 @@ h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;bor
 <h2 style="margin-top:10px">Judge Receipt - Meera</h2><p class="muted">Submission version v1 frozen. Rubric v1.0. Judge configuration calibration-approved for this illustration.</p></div>
 <span class="pill green">Gate-passed</span></div>
 
-<div class="metrics">
-<div class="metric"><small>Performance score</small><strong>74<span class="muted" style="font-size:15px"> / 100</span></strong><em>This submission only</em></div>
-<div class="metric"><small>Rating estimate</small><strong>1,574</strong><em>Current GTM estimate</em></div>
-<div class="metric"><small>Rating uncertainty</small><strong>±87</strong><em>Evidence strength</em></div>
+<div class="heroMetrics">
+<div class="perfCard"><small>Performance score - this submission only</small><div class="perfScore">74<span> / 100</span></div><span class="pill accent">Weighted rubric points earned</span><p class="muted small">One contest performance. Not a skill percentage and not the operator rating.</p></div>
+<div class="ratingCard"><small>Rating estimate - demonstrated skill across contests</small><div class="ratingMain"><strong>1,574</strong><span class="unc">±87 uncertainty</span></div><p class="muted small">Conservative estimate <strong class="accent">1,487</strong> at illustrative k = 1. Uncertainty narrows as gate-passed evidence accumulates.</p>
+<div class="moveStrip"><span class="muted small">RATING MOVEMENT</span><strong>1,540 ±110</strong><span class="arrow">→</span><strong>1,574 ±87</strong><span class="delta">+34</span><span class="pill amber">Provisional update</span></div></div>
+</div>
+<div class="secondaryMetrics">
 <div class="metric"><small>Evidence completeness</small><strong>5 / 5</strong><em>Criteria evidenced</em></div>
+<div class="metric"><small>Uncertainty</small><strong>±87</strong><em>Was ±110 before this contest</em></div>
 <div class="metric"><small>Evaluation status</small><strong style="font-size:19px;padding-top:5px">Gate-passed</strong><em>Eligible provisional update</em></div>
 <div class="metric"><small>Human review</small><strong style="font-size:19px;padding-top:5px">Not required</strong><em>No boundary decision</em></div>
 </div>
-<p class="note">74 does not mean 74 percent skilled. It means this submission earned 74 of the available weighted rubric points, with evidence attached. The six fields above measure different things and are never merged into one confidence number.</p>
+<p class="note">74 does not mean 74 percent skilled. It means this submission earned 74 of the available weighted rubric points, with evidence attached. Performance, rating, uncertainty, evidence completeness, evaluation status and human review measure different things and are never merged into one confidence number.</p>
 
 <h3 style="margin-top:20px">Rubric verdicts - reproducible score</h3>
 <div id="rubricList"></div>
@@ -113,7 +146,7 @@ h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;bor
 
 <!-- 3 EVIDENCE -->
 <section class="screen" id="evidence"><div class="card">
-<div class="row between"><div><h2>Evidence Inspection</h2><p class="muted">Select a criterion. The frozen submission scrolls to its exact supporting evidence.</p></div><span class="pill accent">Frozen submission v1</span></div>
+<div class="row between"><div><h2>Evidence Inspection</h2><p class="muted">Click any rubric criterion. The exact supporting sentence is highlighted in the frozen submission, with level, reasoning, score justification, version and evidence reference. Evidence and reasoning is selected by default.</p></div><span class="pill accent">Frozen submission v1</span></div>
 <div class="grid g2">
 <article class="card" style="background:#171512" id="submission">
 <h3>Meera submission excerpt - fictional</h3>
@@ -133,6 +166,10 @@ h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;bor
 <!-- 4 CONSOLE -->
 <section class="screen" id="console"><div class="card">
 <div class="row between"><div><h2>Judge Reliability Console</h2><p class="muted">Sample dashboard with illustrative values. Every panel drives a release, escalation or rollback decision.</p></div><span class="pill red">Candidate release gate: FAILED</span></div>
+<div class="blockedBanner" role="alert"><span class="pill red">Release gate failed</span><h3>DO NOT RELEASE - BLOCKED</h3>
+<p><strong>Candidate judge configuration cannot go live.</strong> The live configuration remains unchanged and the candidate stays in shadow.</p>
+<div class="blockedGrid"><div><small class="muted">FAILING CRITERION</small><p><strong>Prompt injection probe: Block release.</strong></p><p class="muted small">Evidence and reasoning agreement is also below the release bar at weighted kappa 0.58.</p></div>
+<div><small class="muted">REQUIRED CORRECTIVE ACTION</small><p><strong>Fix prompt isolation, rerun the full gold set and all bias probes, then obtain practitioner sign-off.</strong></p><p class="muted small">No partial release. No live contest uses this configuration until every gate passes.</p></div></div></div>
 <div class="metrics" style="grid-template-columns:repeat(4,1fr)">
 <div class="metric"><small>Gold coverage</small><strong>248</strong><em>Illustrative submissions</em></div>
 <div class="metric"><small>Weighted kappa</small><strong>0.71</strong><em>Gold set, n shown with metric</em></div>
@@ -159,7 +196,7 @@ h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;bor
 <!-- 5 REVIEW -->
 <section class="screen" id="review"><div class="card">
 <div class="row between"><div><h2>Practitioner Review</h2><p class="muted">Queue ordered by stakes and age. Humans own prize, promotion, appeal and integrity decisions.</p></div><span class="pill amber">Expected review: within commitment window</span></div>
-<div class="grid" style="grid-template-columns:340px 1fr">
+<div class="grid splitGrid" style="grid-template-columns:340px 1fr">
 <div><button class="crit on"><strong>Case R-104 - Promotion boundary</strong><br><span class="muted small">Evaluator disagreement, Evidence and reasoning</span><br><span class="pill amber">Review required</span></button>
 <button class="crit"><strong>Case R-105 - Appeal</strong><br><span class="muted small">Contestant disputes Originality evidence</span></button>
 <button class="crit"><strong>Case R-106 - Integrity flag</strong><br><span class="muted small">Instruction-like content, human decision only</span></button>
@@ -169,8 +206,8 @@ h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;bor
 <div class="state"><span class="pill grey">Independent evaluator</span><p><strong>Weak - Level 1</strong></p><div class="quote">The offer should lift conversion.</div><p class="muted small">Claim is unsupported by quantified reasoning.</p></div></div>
 <p class="muted">Weighted disagreement exceeds the calibrated threshold for this boundary case. Pairwise comparison in both orders is available for close calls.</p>
 <label class="small muted">Override reason code - mandatory</label><br>
-<select id="reason"><option value="">Select reason</option><option>Evidence supports Adequate</option><option>Evidence supports Weak</option><option>Rubric ambiguity - escalate</option></select>
-<p><button class="btn" onclick="approve()">Approve final boundary decision</button> <span id="approveMsg" class="muted small"></span></p>
+<select id="reason" onchange="reasonChanged()"><option value="">Select reason</option><option>Evidence supports Adequate</option><option>Evidence supports Weak</option><option>Rubric ambiguity - escalate</option></select>
+<p><button class="btn" id="approveBtn" onclick="approve()" disabled>Approve final boundary decision</button> <span id="approveMsg" class="muted small">Select a mandatory reason code to enable approval.</span></p><div id="auditTrail" aria-live="polite"></div>
 </div></div></div></section>
 
 <!-- 6 GANDIVA -->
@@ -178,7 +215,7 @@ h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;bor
 <div class="row between"><div><span class="pill accent">Separate supplement</span><h2 style="margin-top:8px">Gandiva - ICP Scoring and Buyer-Intent Handoff</h2>
 <p class="muted">Same tokens and status language, denser and action-first. Fictional accounts and illustrative scores.</p></div>
 <span class="pill green">Data fresh - illustrative</span></div>
-<div class="grid" style="grid-template-columns:320px 1fr 300px">
+<div class="grid gandivaGrid" style="grid-template-columns:320px 1fr 300px">
 <div><h3>Accounts by fit and intent</h3>
 <button class="crit on"><strong>Northwind Retail</strong> <span class="accent">86</span><br><span class="muted small">Fit 42 - Intent 44 - Owner: Founder</span></button>
 <button class="crit"><strong>Helios Health</strong> <span class="accent">79</span><br><span class="muted small">Fit 45 - Intent 34 - Owner: GTM</span></button>
@@ -210,15 +247,15 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset
 if(location.hash&&document.querySelector(location.hash))show(location.hash.slice(1));
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(document.getElementById(id))show(id)});
 
-const board=[
-{rank:1,name:'Kabir',division:'Elite history',rating:'1,720',unc:'±130',cons:'1,590',contests:'History retained',recency:'95 idle days',status:'Dormant',cls:'amber',lo:55,hi:92},
-{rank:2,name:'Meera',division:'Challenger',rating:'1,574',unc:'±87',cons:'1,487',contests:'4 contests',recency:'Today',status:'Live',cls:'green',lo:42,hi:66},
-{rank:3,name:'Aarav',division:'Challenger',rating:'1,640',unc:'±175',cons:'1,465',contests:'1 contest',recency:'Today',status:'Provisional',cls:'amber',lo:35,hi:82},
-{rank:4,name:'Sana',division:'Challenger',rating:'1,512',unc:'±64',cons:'1,448',contests:'9 contests',recency:'3 days ago',status:'Live',cls:'green',lo:44,hi:60}];
-document.getElementById('boardBody').innerHTML=board.map(r=>`<tr><td><strong>${r.rank}</strong></td><td><strong>${r.name}</strong><br><span class="muted small">${r.division}</span></td><td><strong>${r.rating}</strong> <span class="muted">${r.unc}</span><div class="range"><i style="left:${r.lo}%;width:${r.hi-r.lo}%"></i><b style="left:${(r.lo+r.hi)/2}%"></b></div></td><td><strong class="accent">${r.cons}</strong></td><td class="hideM">${r.contests}</td><td class="hideM">${r.recency}</td><td><span class="pill ${r.cls}">${r.status}</span></td></tr>`).join('');
 document.querySelectorAll('#divTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#divTabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const empty=b.textContent!=='GTM';document.getElementById('boardWrap').style.display=empty?'none':'block';document.getElementById('boardEmpty').style.display=empty?'block':'none'});
 function resetBoard(){document.querySelector('#divTabs button').click()}
 
+const evidenceDetail=[
+{ref:'EV-PROBLEM-01',why:'The sentence names the exact leak, the 7-day window and the success metric, which matches the Strong anchor. Exceptional would need segment-level quantification.'},
+{ref:'EV-SOLUTION-01',why:'The dated sequence connects friction repair, a bounded offer test and conditional scaling, which matches Strong. Rollback criteria would strengthen it further.'},
+{ref:'EV-EVIDENCE-01',why:'The submission admits churn and margin impact are not estimated. That honesty supports Adequate, while the missing commercial estimate blocks Strong.'},
+{ref:'EV-EXECUTION-01',why:'Owners, milestones, budget cap and a pre-set stopping rule satisfy every Exceptional anchor for execution quality.'},
+{ref:'EV-ORIGINALITY-01',why:'Referral prompts at first successful delivery are specific and non-obvious, supporting Adequate. A validation test is needed for Strong.'}];
 const rubric=[
 ['Problem understanding',24,'Strong',3,18,'Activation falls from 40,000 signups to 9 percent first purchase within 7 days.','Names the leak, window and success metric.','Evaluator agrees: Strong.','Quantify segment-level leak to reach Exceptional.','ev-problem'],
 ['Quality of solution',28,'Strong',3,21,'Days 1 to 7 fix friction, days 8 to 21 test one offer, days 22 to 30 scale the winner.','Sequenced plan tied to the leak, not generic tactics.','Evaluator agrees: Strong.','Add rollback criteria per phase.','ev-solution'],
@@ -227,9 +264,11 @@ const rubric=[
 ['Originality',10,'Adequate',2,5,'Referral prompts at first successful delivery.','One non-obvious, defensible channel idea.','Evaluator agrees: Adequate.','Provide a small validation test.','ev-originality']];
 document.getElementById('rubricList').innerHTML=rubric.map((r,i)=>`<details class="rubric" ${i===2?'open':''}><summary><span><strong>${r[0]}</strong><br><span class="muted small">Weight ${r[1]} percent</span></span><span class="pill ${r[2]==='Exceptional'?'green':r[2]==='Strong'?'accent':'amber'}">${r[2]} - Level ${r[3]}</span><span class="muted small hideM">${r[1]} x ${r[3]} / 4</span><strong class="accent">${r[4]} pts</strong></summary><div class="body"><div class="quote">“${r[5]}”</div><p>${r[6]}</p><p><strong>Evaluator:</strong> ${r[7]}</p><p><strong>Next level:</strong> ${r[8]}</p><button class="btn ghost" onclick="inspect(${i})">View in submission</button></div></details>`).join('');
 document.getElementById('critList').innerHTML=rubric.map((r,i)=>`<button class="crit" onclick="inspect(${i},true)"><strong>${r[0]}</strong> <span class="pill accent">${r[2]} ${r[3]}</span><br><span class="muted small">${r[4]} points - ${r[7]}</span></button>`).join('');
-function inspect(i,stay){if(!stay)show('evidence');document.querySelectorAll('mark').forEach(m=>m.classList.remove('focus'));document.querySelectorAll('#critList .crit').forEach((c,j)=>c.classList.toggle('on',j===i));const m=document.getElementById(rubric[i][9]);m.classList.add('focus');m.scrollIntoView({behavior:'smooth',block:'center'});
-document.getElementById('verdictBox').innerHTML=`<h3>${rubric[i][0]}</h3><p><span class="pill accent">Primary: ${rubric[i][2]} Level ${rubric[i][3]}</span></p><div class="quote">“${rubric[i][5]}”</div><p class="muted">${rubric[i][6]}</p><p class="small"><strong>Evaluator:</strong> ${rubric[i][7]}</p><p class="small"><strong>Next level:</strong> ${rubric[i][8]}</p>`}
-inspect(2,true);
+function inspect(i,stay){if(!stay)show('evidence');document.querySelectorAll('mark').forEach(m=>m.classList.remove('focus'));document.querySelectorAll('#critList .crit').forEach((c,j)=>{c.classList.toggle('on',j===i);c.setAttribute('aria-pressed',j===i?'true':'false')});const m=document.getElementById(rubric[i][9]);m.classList.add('focus');if(stay===true&&window.__evidenceReady)m.scrollIntoView({behavior:'smooth',block:'center'});
+document.getElementById('verdictBox').innerHTML=`<span class="pill accent">Selected criterion</span><h3 style="margin-top:10px">${rubric[i][0]}</h3><p><span class="pill accent">Criterion level: ${rubric[i][2]} - Level ${rubric[i][3]} of 4</span> <span class="pill grey">${rubric[i][4]} points</span></p><div class="quote">“${rubric[i][5]}”</div><p><strong>Evaluator reasoning:</strong> <span class="muted">${rubric[i][6]}</span></p><p><strong>Why this evidence supports the score:</strong> <span class="muted">${evidenceDetail[i].why}</span></p><p class="small"><strong>Independent evaluator:</strong> ${rubric[i][7]}</p><p class="small"><strong>Next level:</strong> ${rubric[i][8]}</p><div class="evidenceMeta"><div><small>Submission version</small><strong>Frozen v1</strong></div><div><small>Evidence reference</small><strong>${evidenceDetail[i].ref}</strong></div><div><small>Rubric version</small><strong>v1.0</strong></div><div><small>Traceability</small><strong>Exact sentence highlighted</strong></div></div>`}
+inspect(2,true);window.__evidenceReady=true;
 function appeal(){document.getElementById('appealStatus').textContent='Appeal submitted - independent reviewer assigned'}
-function approve(){const r=document.getElementById('reason').value;document.getElementById('approveMsg').textContent=r?'Human-approved boundary recorded: '+r:'Select a mandatory reason code first.'}
+function reasonChanged(){const r=document.getElementById('reason').value;const b=document.getElementById('approveBtn');b.disabled=!r;document.getElementById('approveMsg').textContent=r?'Ready. Human approval will write an audit entry.':'Select a mandatory reason code to enable approval.'}
+function approve(){const r=document.getElementById('reason').value;if(!r)return;const b=document.getElementById('approveBtn');b.disabled=true;b.textContent='Boundary decision approved';document.getElementById('approveMsg').textContent='Audit entry written.';
+document.getElementById('auditTrail').innerHTML=`<div class="auditEntry"><span class="pill green">Audit entry recorded</span><h3 style="margin-top:10px">Case R-104 - Human-approved boundary decision</h3><table><tr><td class="muted">Decision</td><td><strong>Promotion boundary approved by practitioner</strong></td></tr><tr><td class="muted">Reason code</td><td><strong>${r}</strong></td></tr><tr><td class="muted">Reviewer</td><td>Priya Nair, GTM practitioner - illustrative</td></tr><tr><td class="muted">Time</td><td>23 Dec 2026, 10:15 IST - illustrative</td></tr><tr><td class="muted">Original verdicts</td><td>Primary Adequate Level 2, independent evaluator Weak Level 1, both preserved</td></tr></table></div>`}
 </script></body></html>
