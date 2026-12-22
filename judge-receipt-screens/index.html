@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Judge Receipt - Colosseum Interface Screens</title>
+<style>
+:root{--bg:#101614;--panel:#18201e;--panel2:#1f2926;--line:#31413c;--ivory:#f3ecdd;--muted:#b6beb2;--teal:#0e6b63;--teal2:#6fd3c5;--green:#8fbf5a;--amber:#e0a458;--red:#d97762;--blue:#8fb3c7;--wine:#7a2e4d;--wine2:#d98cb3;--wine-deep:#3a1d2b;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#3a1d2b,transparent),radial-gradient(800px 420px at 0% 0%,#12332f,transparent),var(--bg);color:var(--ivory);font:15px/1.55 Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--teal2)}button{font:inherit;cursor:pointer}
+.top{z-index:20;background:rgba(20,19,17,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:auto;padding:14px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--teal)}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:7px 12px;border-radius:999px}
+nav button.on{color:var(--ivory);border-color:var(--wine);background:linear-gradient(90deg,#17302c,var(--wine-deep));box-shadow:inset 0 0 0 1px rgba(217,140,179,.18)}
+.wrap{max-width:1240px;margin:auto;padding:28px 22px 70px}
+.hero{padding:26px 0 8px}.kicker{color:var(--wine2);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,4.5vw,52px);line-height:1.08;margin:8px 0}h2{font-size:26px;margin:0 0 6px}h3{margin:0 0 8px;font-size:17px}
+.sub{color:var(--muted);max-width:820px}.note{color:var(--muted);font-size:13px}
+.screen{display:none;margin-top:26px}.screen.on{display:block}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:650;white-space:nowrap}
+.pill.green{color:#b7ddab;border-color:#47663f;background:#22301f}.pill.amber{color:#f2cd9a;border-color:#6d512e;background:#332818}
+.pill.red{color:#f0b3a6;border-color:#6e3a30;background:#33201c}.pill.grey{color:var(--muted)}.pill.accent{color:var(--wine2);border-color:var(--wine);background:var(--wine-deep)}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.tabs button.on{color:var(--ivory);background:var(--teal);border-color:var(--teal);font-weight:750}
+.range{height:8px;background:#100f0e;border-radius:99px;position:relative;min-width:130px;margin-top:7px}
+.range i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--teal),var(--wine));border-radius:99px}
+.range b{position:absolute;top:-3px;width:3px;height:14px;background:var(--ivory);border-radius:2px}
+.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}
+.metric{background:linear-gradient(180deg,#171512,#1d1820);border:1px solid var(--line);border-radius:12px;padding:14px}.metric small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-size:11px}
+.metric strong{font-size:24px;display:block;margin-top:4px}.metric em{color:var(--muted);font-style:normal;font-size:12px}
+.rubric{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#191713;overflow:hidden}
+.rubric summary{list-style:none;cursor:pointer;padding:15px 16px;display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center}
+.rubric summary::-webkit-details-marker{display:none}.rubric .body{padding:0 16px 16px;color:var(--muted);border-top:1px solid var(--line)}
+.quote{border-left:3px solid var(--wine);padding:8px 12px;background:#16211f;color:var(--ivory);border-radius:0 8px 8px 0;margin:10px 0}
+.btn{background:var(--teal);color:var(--ivory);border:0;padding:10px 16px;border-radius:10px;font-weight:750}
+.btn.ghost{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.step{flex:1;min-width:150px;background:#171512;border:1px solid var(--line);border-radius:12px;padding:14px}
+.arrow{align-self:center;color:var(--teal);font-weight:900}
+mark{background:#16423d;color:#d7fff7;padding:1px 3px;border-radius:4px;transition:.2s}mark.focus{background:var(--wine);color:var(--ivory);box-shadow:0 0 0 3px rgba(217,140,179,.35)}
+.crit{width:100%;text-align:left;background:#191713;color:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0}
+.crit.on{border-color:var(--wine);background:linear-gradient(90deg,#18302c,var(--wine-deep))}
+.bar{height:10px;background:#100f0e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--wine))}
+.state{border:1px dashed var(--wine);border-radius:12px;padding:16px;background:#191713}
+.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,#2a2722,#3a352c,#2a2722);margin:9px 0}
+select,input{background:#141311;color:var(--ivory);border:1px solid var(--line);border-radius:9px;padding:9px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.small{font-size:13px}.muted{color:var(--muted)} .accent{color:var(--wine2)} .green{color:#b7ddab}.amber{color:#f2cd9a}.red{color:#f0b3a6}
+h2{position:relative}h2:after{content:'';display:block;width:54px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--wine));margin-top:8px}.btn.ghost:hover{border-color:var(--wine);color:var(--wine2)}footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:13px}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.g2,.g3,.g4{grid-template-columns:1fr}.rubric summary{grid-template-columns:1fr auto}.hideM{display:none}table{font-size:13px}th,td{padding:8px 6px}}
+</style></head><body>
+<header class="top"><div class="topin"><div class="brand">COLOSSEUM <span>/ Judge Receipt</span></div>
+<nav id="nav">
+<button data-s="leaderboard">1 Leaderboard</button><button data-s="receipt" class="on">2 Judge Receipt</button>
+<button data-s="evidence">3 Evidence Inspection</button><button data-s="console">4 Reliability Console</button>
+<button data-s="review">5 Practitioner Review</button><button data-s="gandiva">6 Gandiva Supplement</button></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Gilgamesh Design Engineer Assessment</div>
+<h1>Judge Receipt is the product experience.<br>Judge Reliability is the engineering achievement.</h1>
+<p class="sub">High-fidelity interface prototype by Abhishek Raj Pandey. All people, scores and dashboard values are fictional and illustrative. No internal Gilgamesh data is claimed.</p></section>
+
+<!-- 1 LEADERBOARD -->
+<section class="screen" id="leaderboard"><div class="card">
+<div class="row between"><div><h2>GTM Division Leaderboard</h2><p class="muted">Ranked by conservative estimate. Rating, uncertainty and recency are never hidden behind a naked rank.</p></div><span class="pill accent">Illustrative data</span></div>
+<div class="tabs" id="divTabs"><button class="on">GTM</button><button>Product</button><button>Engineering</button><button>Creative</button></div>
+<div id="boardWrap"><table><thead><tr><th>Rank</th><th>Operator</th><th>Rating estimate</th><th>Conservative</th><th class="hideM">Contests</th><th class="hideM">Recency</th><th>Status</th></tr></thead><tbody id="boardBody"></tbody></table>
+<p class="note">Conservative estimate uses rating minus uncertainty at illustrative k = 1 for this example only. Final k is selected by simulation. Champion threshold is an open founder decision and is not invented here.</p></div>
+<div id="boardEmpty" class="state" style="display:none"><h3>No rated contests in this division yet</h3><p class="muted">Standings appear after the first gate-passed contest. Provisional standing is labelled until boundary decisions are human-approved.</p><button class="btn ghost" onclick="resetBoard()">Back to GTM</button></div>
+</div>
+<div class="grid g2" style="margin-top:16px"><div class="state"><span class="pill grey">Loading state</span><div class="skel" style="width:72%"></div><div class="skel"></div><div class="skel" style="width:55%"></div><p class="note">Server-rendered standings remain readable before scripts run.</p></div>
+<div class="state"><span class="pill amber">Dormant, not deleted</span><p class="muted">Inactivity widens uncertainty first. Historical achievement stays visible, separated from live standing.</p></div></div>
+</section>
+
+<!-- 2 RECEIPT -->
+<section class="screen on" id="receipt"><div class="card" style="border-color:var(--wine);box-shadow:0 18px 50px rgba(58,29,43,.35)">
+<div class="row between"><div><span class="pill accent">GTM Division</span> <span class="pill grey">Fictional challenge: Activation is leaking</span>
+<h2 style="margin-top:10px">Judge Receipt - Meera</h2><p class="muted">Submission version v1 frozen. Rubric v1.0. Judge configuration calibration-approved for this illustration.</p></div>
+<span class="pill green">Gate-passed</span></div>
+
+<div class="metrics">
+<div class="metric"><small>Performance score</small><strong>74<span class="muted" style="font-size:15px"> / 100</span></strong><em>This submission only</em></div>
+<div class="metric"><small>Rating estimate</small><strong>1,574</strong><em>Current GTM estimate</em></div>
+<div class="metric"><small>Rating uncertainty</small><strong>±87</strong><em>Evidence strength</em></div>
+<div class="metric"><small>Evidence completeness</small><strong>5 / 5</strong><em>Criteria evidenced</em></div>
+<div class="metric"><small>Evaluation status</small><strong style="font-size:19px;padding-top:5px">Gate-passed</strong><em>Eligible provisional update</em></div>
+<div class="metric"><small>Human review</small><strong style="font-size:19px;padding-top:5px">Not required</strong><em>No boundary decision</em></div>
+</div>
+<p class="note">74 does not mean 74 percent skilled. It means this submission earned 74 of the available weighted rubric points, with evidence attached. The six fields above measure different things and are never merged into one confidence number.</p>
+
+<h3 style="margin-top:20px">Rubric verdicts - reproducible score</h3>
+<div id="rubricList"></div>
+<p class="row"><strong>18 + 21 + 8 + 22 + 5 = 74</strong><span class="muted small">Levels 0 to 4 map to 0, 25, 50, 75, 100 normalised points. Server computes points from visible weights, never the model.</span></p>
+
+<div class="card" style="background:#171512;margin-top:18px"><h3>Rating movement, separate from performance score</h3>
+<div class="flow">
+<div class="step"><small class="muted">PREVIOUS ESTIMATE</small><br><strong>1,540 ±110</strong></div><div class="arrow">→</div>
+<div class="step"><small class="muted">CANDIDATE OBSERVATION</small><br><strong>1,630</strong><br><span class="note">Illustrative mapping only</span></div><div class="arrow">→</div>
+<div class="step"><small class="muted">KALMAN UPDATE</small><br><strong>Gain K = 0.382</strong><br><span class="note">12,100 / 31,700</span></div><div class="arrow">→</div>
+<div class="step"><small class="muted">NEW ESTIMATE</small><br><strong>1,574 ±87</strong><br><span class="note">Conservative 1,487 at illustrative k = 1</span></div>
+</div></div>
+
+<div class="grid g2" style="margin-top:16px">
+<div class="state"><h3>Highest-value improvement</h3><p class="muted">Estimate second-order commercial impact before proposing the offer. That is the evidenced gap between Adequate and Strong on Evidence and reasoning.</p></div>
+<div class="state"><h3>Appeal and status</h3><p class="muted">Appeal specific criteria with specific evidence within the published window. Status: <span id="appealStatus" class="accent">No appeal submitted</span></p>
+<button class="btn" onclick="appeal()">Appeal a criterion</button> <button class="btn ghost" onclick="show('evidence')">Inspect evidence</button></div>
+</div>
+<p class="note" style="margin-top:14px">Versions stamped: submission v1, rubric v1.0, judge configuration illustrative. No silent score changes. Every override records who, when, criterion and reason code.</p>
+</div>
+<div class="grid g2" style="margin-top:16px"><div class="state"><span class="pill amber">Under-review state</span><p class="muted">Receipt issued as provisional. Expected review time and escalation path are shown. Final prize or promotion stays blocked until practitioner approval.</p></div>
+<div class="state"><span class="pill grey">Appeal-submitted state</span><p class="muted">Independent reviewer assigned. Original receipt remains visible until a reissued receipt replaces it with reason codes.</p></div></div>
+</section>
+
+<!-- 3 EVIDENCE -->
+<section class="screen" id="evidence"><div class="card">
+<div class="row between"><div><h2>Evidence Inspection</h2><p class="muted">Select a criterion. The frozen submission scrolls to its exact supporting evidence.</p></div><span class="pill accent">Frozen submission v1</span></div>
+<div class="grid g2">
+<article class="card" style="background:#171512" id="submission">
+<h3>Meera submission excerpt - fictional</h3>
+<p><mark id="ev-problem">Activation falls from 40,000 signups to 9 percent first purchase within 7 days, so the primary metric is 7-day activation, not traffic.</mark></p>
+<p><mark id="ev-solution">Days 1 to 7 fix onboarding friction, days 8 to 21 test one offer to the highest-intent cohort, and days 22 to 30 scale only the winning variant.</mark></p>
+<p><mark id="ev-evidence">The offer should lift conversion, although churn impact and margin sensitivity are not estimated in this plan.</mark></p>
+<p><mark id="ev-execution">Budget is capped, each workstream has an owner and weekly milestone, and the experiment stops if activation lift is below the pre-set threshold.</mark></p>
+<p><mark id="ev-originality">Partner with post-purchase communities for referral prompts at the moment of first successful delivery.</mark></p>
+<p class="note">Evidence references for files carry page, coordinates or snapshot hash where exact text matching does not apply.</p></article>
+<div><h3>Criterion verdicts</h3><div id="critList"></div>
+<div class="state" id="verdictBox"></div></div>
+</div></div>
+<div class="state" style="margin-top:16px"><span class="pill red">Untraceable evidence error</span>
+<p class="muted">If a judge quote does not exist verbatim, that criterion verdict is rejected and retried or routed to review. It is never displayed as evidence. Genuinely missing evidence is different: lowest anchored level, evidence quote null, absence explained.</p></div>
+</section>
+
+<!-- 4 CONSOLE -->
+<section class="screen" id="console"><div class="card">
+<div class="row between"><div><h2>Judge Reliability Console</h2><p class="muted">Sample dashboard with illustrative values. Every panel drives a release, escalation or rollback decision.</p></div><span class="pill red">Candidate release gate: FAILED</span></div>
+<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
+<div class="metric"><small>Gold coverage</small><strong>248</strong><em>Illustrative submissions</em></div>
+<div class="metric"><small>Weighted kappa</small><strong>0.71</strong><em>Gold set, n shown with metric</em></div>
+<div class="metric"><small>Raw agreement</small><strong>82%</strong><em>Bootstrap interval beside value in production</em></div>
+<div class="metric"><small>Correlated errors</small><strong>9%</strong><em>Both models wrong same direction</em></div></div>
+<div class="grid g2">
+<div class="card" style="background:#171512"><h3>Agreement by criterion</h3>
+<p class="small">Problem understanding <span class="accent">0.78</span></p><div class="bar"><i style="width:78%"></i></div>
+<p class="small">Quality of solution <span class="accent">0.74</span></p><div class="bar"><i style="width:74%"></i></div>
+<p class="small">Evidence and reasoning <span class="amber">0.58 - investigate</span></p><div class="bar"><i style="width:58%;background:var(--amber)"></i></div>
+<p class="small">Execution quality <span class="accent">0.81</span></p><div class="bar"><i style="width:81%"></i></div>
+<p class="note">Weighted Cohen kappa is a gold-set configuration metric. Per-submission gating uses weighted disagreement across criteria.</p></div>
+<div class="card" style="background:#171512"><h3>Bias and integrity probes</h3>
+<table><tr><td>Position swap</td><td><span class="pill green">Pass</span></td></tr>
+<tr><td>Verbosity padding</td><td><span class="pill green">Pass</span></td></tr>
+<tr><td>Identity swap</td><td><span class="pill amber">Watch</span></td></tr>
+<tr><td>Formatting perturbation</td><td><span class="pill green">Pass</span></td></tr>
+<tr><td>Prompt injection</td><td><span class="pill red">Block release</span></td></tr></table>
+<p class="note">Agreement is never proof of correctness. Correlated errors are measured against practitioner labels.</p></div></div>
+<div class="state" style="margin-top:16px"><h3>Release decision</h3><p class="muted">Candidate configuration stays in shadow. Live configuration remains unchanged. No model, prompt or rubric version reaches live contests until it passes the gold set and bias probes.</p>
+<button class="btn ghost" onclick="this.textContent='Rollback confirmed - live config unchanged'">Confirm rollback</button></div>
+</div></section>
+
+<!-- 5 REVIEW -->
+<section class="screen" id="review"><div class="card">
+<div class="row between"><div><h2>Practitioner Review</h2><p class="muted">Queue ordered by stakes and age. Humans own prize, promotion, appeal and integrity decisions.</p></div><span class="pill amber">Expected review: within commitment window</span></div>
+<div class="grid" style="grid-template-columns:340px 1fr">
+<div><button class="crit on"><strong>Case R-104 - Promotion boundary</strong><br><span class="muted small">Evaluator disagreement, Evidence and reasoning</span><br><span class="pill amber">Review required</span></button>
+<button class="crit"><strong>Case R-105 - Appeal</strong><br><span class="muted small">Contestant disputes Originality evidence</span></button>
+<button class="crit"><strong>Case R-106 - Integrity flag</strong><br><span class="muted small">Instruction-like content, human decision only</span></button>
+<div class="state"><span class="pill green">Empty queue state</span><p class="muted small">No unresolved cases. Completed decisions remain in the audit log.</p></div></div>
+<div class="card" style="background:#171512"><h3>Case R-104 - Evidence and reasoning</h3>
+<div class="grid g2"><div class="state"><span class="pill grey">Primary judge</span><p><strong>Adequate - Level 2</strong></p><div class="quote">Churn impact and margin sensitivity are not estimated.</div><p class="muted small">Assumptions stated, commercial impact incomplete.</p></div>
+<div class="state"><span class="pill grey">Independent evaluator</span><p><strong>Weak - Level 1</strong></p><div class="quote">The offer should lift conversion.</div><p class="muted small">Claim is unsupported by quantified reasoning.</p></div></div>
+<p class="muted">Weighted disagreement exceeds the calibrated threshold for this boundary case. Pairwise comparison in both orders is available for close calls.</p>
+<label class="small muted">Override reason code - mandatory</label><br>
+<select id="reason"><option value="">Select reason</option><option>Evidence supports Adequate</option><option>Evidence supports Weak</option><option>Rubric ambiguity - escalate</option></select>
+<p><button class="btn" onclick="approve()">Approve final boundary decision</button> <span id="approveMsg" class="muted small"></span></p>
+</div></div></div></section>
+
+<!-- 6 GANDIVA -->
+<section class="screen" id="gandiva"><div class="card">
+<div class="row between"><div><span class="pill accent">Separate supplement</span><h2 style="margin-top:8px">Gandiva - ICP Scoring and Buyer-Intent Handoff</h2>
+<p class="muted">Same tokens and status language, denser and action-first. Fictional accounts and illustrative scores.</p></div>
+<span class="pill green">Data fresh - illustrative</span></div>
+<div class="grid" style="grid-template-columns:320px 1fr 300px">
+<div><h3>Accounts by fit and intent</h3>
+<button class="crit on"><strong>Northwind Retail</strong> <span class="accent">86</span><br><span class="muted small">Fit 42 - Intent 44 - Owner: Founder</span></button>
+<button class="crit"><strong>Helios Health</strong> <span class="accent">79</span><br><span class="muted small">Fit 45 - Intent 34 - Owner: GTM</span></button>
+<button class="crit"><strong>Arc Logistics</strong> <span class="accent">71</span><br><span class="muted small">Fit 38 - Intent 33 - Owner: Unassigned</span></button></div>
+<div class="card" style="background:#171512"><h3>Why Northwind scored 86</h3>
+<table><tr><th>Signal</th><th>Evidence</th><th>Points</th></tr>
+<tr><td>ICP fit</td><td class="muted">Retail, multi-region, matching team size</td><td>+42</td></tr>
+<tr><td>Pricing page visits</td><td class="muted">Three visits this week, source stamped</td><td>+18</td></tr>
+<tr><td>Leadership change</td><td class="muted">New growth head announced</td><td>+14</td></tr>
+<tr><td>Technology signal</td><td class="muted">Compatible stack detected</td><td>+12</td></tr></table>
+<p class="note">Score, evidence, override, audit. The founder can challenge every contribution.</p></div>
+<div class="card" style="background:#171512"><h3>Handoff</h3><p class="muted">Owner: Founder<br>Angle: activation leak after signup<br>Next step: send evidence-led teardown</p>
+<p><span class="pill amber">Changed since yesterday: intent +11</span></p>
+<button class="btn" onclick="this.textContent='Handoff recorded with audit event'">Record handoff</button>
+<p class="note">Human override requires a reason code and feeds calibration.</p></div></div>
+<div class="grid g4" style="margin-top:16px">
+<div class="state"><span class="pill grey">Loading</span><div class="skel"></div><div class="skel" style="width:60%"></div></div>
+<div class="state"><span class="pill amber">Empty</span><p class="muted small">No accounts pass threshold. Threshold control and one-click reset stay visible.</p></div>
+<div class="state"><span class="pill red">Stale source error</span><p class="muted small">Last sync shown. Affected signals marked, score not silently trusted.</p></div>
+<div class="state"><span class="pill accent">Review override</span><p class="muted small">Mandatory reason code. Override history remains auditable.</p></div></div>
+</div></section>
+
+<footer>The Judge Receipt - Abhishek Raj Pandey - Design Engineer assessment prototype. Fictional illustrative data throughout. Dark charcoal, warm ivory, deep teal and wine purple shared design system across Colosseum and Gandiva.</footer>
+</main>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){screens.forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));location.hash=id;window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+if(location.hash&&document.querySelector(location.hash))show(location.hash.slice(1));
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(document.getElementById(id))show(id)});
+
+const board=[
+{rank:1,name:'Kabir',division:'Elite history',rating:'1,720',unc:'±130',cons:'1,590',contests:'History retained',recency:'95 idle days',status:'Dormant',cls:'amber',lo:55,hi:92},
+{rank:2,name:'Meera',division:'Challenger',rating:'1,574',unc:'±87',cons:'1,487',contests:'4 contests',recency:'Today',status:'Live',cls:'green',lo:42,hi:66},
+{rank:3,name:'Aarav',division:'Challenger',rating:'1,640',unc:'±175',cons:'1,465',contests:'1 contest',recency:'Today',status:'Provisional',cls:'amber',lo:35,hi:82},
+{rank:4,name:'Sana',division:'Challenger',rating:'1,512',unc:'±64',cons:'1,448',contests:'9 contests',recency:'3 days ago',status:'Live',cls:'green',lo:44,hi:60}];
+document.getElementById('boardBody').innerHTML=board.map(r=>`<tr><td><strong>${r.rank}</strong></td><td><strong>${r.name}</strong><br><span class="muted small">${r.division}</span></td><td><strong>${r.rating}</strong> <span class="muted">${r.unc}</span><div class="range"><i style="left:${r.lo}%;width:${r.hi-r.lo}%"></i><b style="left:${(r.lo+r.hi)/2}%"></b></div></td><td><strong class="accent">${r.cons}</strong></td><td class="hideM">${r.contests}</td><td class="hideM">${r.recency}</td><td><span class="pill ${r.cls}">${r.status}</span></td></tr>`).join('');
+document.querySelectorAll('#divTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#divTabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const empty=b.textContent!=='GTM';document.getElementById('boardWrap').style.display=empty?'none':'block';document.getElementById('boardEmpty').style.display=empty?'block':'none'});
+function resetBoard(){document.querySelector('#divTabs button').click()}
+
+const rubric=[
+['Problem understanding',24,'Strong',3,18,'Activation falls from 40,000 signups to 9 percent first purchase within 7 days.','Names the leak, window and success metric.','Evaluator agrees: Strong.','Quantify segment-level leak to reach Exceptional.','ev-problem'],
+['Quality of solution',28,'Strong',3,21,'Days 1 to 7 fix friction, days 8 to 21 test one offer, days 22 to 30 scale the winner.','Sequenced plan tied to the leak, not generic tactics.','Evaluator agrees: Strong.','Add rollback criteria per phase.','ev-solution'],
+['Evidence and reasoning',16,'Adequate',2,8,'Churn impact and margin sensitivity are not estimated.','Assumptions stated, commercial impact incomplete.','Evaluator disagrees: Weak, Level 1. Weighted disagreement remains inside threshold for this non-boundary case.','Estimate churn and margin impact.','ev-evidence'],
+['Execution quality',22,'Exceptional',4,22,'Budget capped, owners and milestones set, stopping rule pre-defined.','Delivery risks and causality test are specified.','Evaluator agrees: Exceptional.','Already at top anchored level.','ev-execution'],
+['Originality',10,'Adequate',2,5,'Referral prompts at first successful delivery.','One non-obvious, defensible channel idea.','Evaluator agrees: Adequate.','Provide a small validation test.','ev-originality']];
+document.getElementById('rubricList').innerHTML=rubric.map((r,i)=>`<details class="rubric" ${i===2?'open':''}><summary><span><strong>${r[0]}</strong><br><span class="muted small">Weight ${r[1]} percent</span></span><span class="pill ${r[2]==='Exceptional'?'green':r[2]==='Strong'?'accent':'amber'}">${r[2]} - Level ${r[3]}</span><span class="muted small hideM">${r[1]} x ${r[3]} / 4</span><strong class="accent">${r[4]} pts</strong></summary><div class="body"><div class="quote">“${r[5]}”</div><p>${r[6]}</p><p><strong>Evaluator:</strong> ${r[7]}</p><p><strong>Next level:</strong> ${r[8]}</p><button class="btn ghost" onclick="inspect(${i})">View in submission</button></div></details>`).join('');
+document.getElementById('critList').innerHTML=rubric.map((r,i)=>`<button class="crit" onclick="inspect(${i},true)"><strong>${r[0]}</strong> <span class="pill accent">${r[2]} ${r[3]}</span><br><span class="muted small">${r[4]} points - ${r[7]}</span></button>`).join('');
+function inspect(i,stay){if(!stay)show('evidence');document.querySelectorAll('mark').forEach(m=>m.classList.remove('focus'));document.querySelectorAll('#critList .crit').forEach((c,j)=>c.classList.toggle('on',j===i));const m=document.getElementById(rubric[i][9]);m.classList.add('focus');m.scrollIntoView({behavior:'smooth',block:'center'});
+document.getElementById('verdictBox').innerHTML=`<h3>${rubric[i][0]}</h3><p><span class="pill accent">Primary: ${rubric[i][2]} Level ${rubric[i][3]}</span></p><div class="quote">“${rubric[i][5]}”</div><p class="muted">${rubric[i][6]}</p><p class="small"><strong>Evaluator:</strong> ${rubric[i][7]}</p><p class="small"><strong>Next level:</strong> ${rubric[i][8]}</p>`}
+inspect(2,true);
+function appeal(){document.getElementById('appealStatus').textContent='Appeal submitted - independent reviewer assigned'}
+function approve(){const r=document.getElementById('reason').value;document.getElementById('approveMsg').textContent=r?'Human-approved boundary recorded: '+r:'Select a mandatory reason code first.'}
+</script></body></html>
