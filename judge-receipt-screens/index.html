@@ -43,7 +43,6 @@ mark{background:#16423d;color:#d7fff7;padding:1px 3px;border-radius:4px;transiti
 .crit.on{border-color:var(--wine);background:linear-gradient(90deg,#18302c,var(--wine-deep))}
 .bar{height:10px;background:#100f0e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--wine))}
 .state{border:1px dashed var(--wine);border-radius:12px;padding:16px;background:#191713}
-.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,#2a2722,#3a352c,#2a2722);margin:9px 0}
 select,input{background:#141311;color:var(--ivory);border:1px solid var(--line);border-radius:9px;padding:9px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 .small{font-size:13px}.muted{color:var(--muted)} .accent{color:var(--wine2)} .green{color:#b7ddab}.amber{color:#f2cd9a}.red{color:#f0b3a6}
@@ -96,7 +95,7 @@ mark.focus{outline:2px solid var(--wine2)}
 <p class="note">Ranking follows conservative estimate (rating minus uncertainty, illustrative k = 1), not raw rating. That is why Aarav at 1,640 raw ranks below Meera. Final k is selected by simulation. Champion threshold is an open founder decision and is not invented here.</p></div>
 <div id="boardEmpty" class="state" style="display:none" aria-live="polite"></div>
 </div>
-<div class="grid g2" style="margin-top:16px"><div class="state"><span class="pill grey">Loading state</span><div class="skel" style="width:72%"></div><div class="skel"></div><div class="skel" style="width:55%"></div><p class="note">Server-rendered standings remain readable before scripts run.</p></div>
+<div class="grid g2" style="margin-top:16px"><div class="state"><span class="pill accent">Why Meera ranks first</span><p class="muted">Meera: 1,574 - 87 = <strong class="accent">1,487</strong> conservative. Aarav: 1,640 - 175 = <strong class="accent">1,465</strong> conservative. Ranking rewards demonstrated skill after uncertainty, not the highest raw estimate.</p></div>
 <div class="state"><span class="pill amber">Dormant, not deleted</span><p class="muted">Inactivity widens uncertainty first. Historical achievement stays visible, separated from live standing.</p></div></div>
 </section>
 
@@ -230,7 +229,7 @@ mark.focus{outline:2px solid var(--wine2)}
 <button class="btn" id="handoffBtn" onclick="recordHandoff()">Record handoff</button><div id="handoffAudit" aria-live="polite"></div>
 <p class="note">Human override requires a reason code and feeds calibration.</p></div></div>
 <div class="grid g4" style="margin-top:16px">
-<div class="state"><span class="pill grey">Loading</span><div class="skel"></div><div class="skel" style="width:60%"></div></div>
+<div class="state"><span class="pill green">Sources synced</span><p class="muted small">CRM, product usage and web intent updated today. Every signal carries its source and timestamp.</p></div>
 <div class="state"><span class="pill amber">Empty</span><p class="muted small">No accounts pass threshold. Threshold control and one-click reset stay visible.</p></div>
 <div class="state"><span class="pill red">Stale source error</span><p class="muted small">Last sync shown. Affected signals marked, score not silently trusted.</p></div>
 <div class="state"><span class="pill accent">Review override</span><p class="muted small">Mandatory reason code. Override history remains auditable.</p></div></div>
